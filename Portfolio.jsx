@@ -1258,7 +1258,7 @@ export default function App() {
 
           <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-dashed border-[#faf8f3]/15 pt-4 text-[12.5px] text-[#faf8f3]/55 sm:flex-row">
             <p>© 2026 Nikisha Shahu Shrestha. All rights reserved.</p>
-            <p>Built with care in Kathmandu, Nepal</p>
+            <p>Built with care Kathmandu, Nepal</p>
           </div>
         </div>
       </footer>
