@@ -13,13 +13,15 @@ import {
   GraduationCap,
   Copy,
   Check,
-  Clock,
+  Linkedin,
+  FileText,
+  CheckCircle2,
 } from 'lucide-react';
 
 // ============================================================================
 // EASY CONFIGURATION — Update your contact & LinkedIn links right here
 // ============================================================================
-const LINKEDIN_URL = ''; // Paste your LinkedIn profile URL e.g. 'https://linkedin.com/in/...'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/nikishashahushrestha/'; // Replace with your actual LinkedIn profile URL
 const EMAIL_ADDRESS = 'nikicrestha@gmail.com';
 const WHATSAPP_URL = 'https://wa.me/9779865120039'; // Direct WhatsApp redirect (number is not displayed on site)
 
@@ -280,25 +282,6 @@ function DoodleWave({ className = '', color = '#1f5d50' }) {
   );
 }
 
-function DoodlePlus({ className = '', color = '#c4583a' }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`pointer-events-none ${className}`}
-      aria-hidden="true"
-    >
-      <path
-        d="M12 4V20M4 12H20"
-        stroke={color}
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 function DoodleBrackets({ className = '', color = '#1f5d50' }) {
   return (
     <svg
@@ -347,95 +330,95 @@ function DoodleLoopArrow({ className = '' }) {
   );
 }
 
-// Simple, cool animated Hero emblem (ledger + orbit + bar pulse)
-function HeroEmblemCard() {
+// Relevant, clean Hero Profile Snapshot Card (BBM · HR · Data · Content)
+function ProfileSnapshotCard() {
+  const focusRows = [
+    {
+      icon: Briefcase,
+      label: 'HR & Operations',
+      meta: 'Onboarding & admin',
+      color: 'bg-[#1f5d50]/10 text-[#1f5d50]',
+    },
+    {
+      icon: Database,
+      label: 'Data Mapping',
+      meta: 'Validation & records',
+      color: 'bg-[#c4583a]/10 text-[#c4583a]',
+    },
+    {
+      icon: FileText,
+      label: 'Content Writing',
+      meta: 'Clear documentation',
+      color: 'bg-[#1f5d50]/10 text-[#1f5d50]',
+    },
+  ];
+
   return (
-    <div className="group relative flex w-full max-w-[330px] items-center justify-center sm:max-w-[360px]">
-      <DoodlePlus
-        className="animate-float-slow absolute -top-2 right-4 h-4 w-4 opacity-70"
-        color="#c4583a"
-      />
-      <DoodleWave
-        className="animate-float-delayed absolute -bottom-3 left-6 h-3.5 w-14 opacity-55"
-        color="#1f5d50"
+    <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
+      {/* Subtle offset frame */}
+      <div
+        className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl border-[1.5px] border-[#c4583a] bg-[#eef1ea]"
+        aria-hidden="true"
       />
 
-      <div className="relative w-full rounded-[28px] border-[1.5px] border-[#17231f]/20 bg-[#eef1ea] p-6 shadow-[8px_8px_0px_#1f5d50] transition-transform duration-300 group-hover:-translate-y-1">
-        <svg
-          viewBox="0 0 300 260"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-auto w-full"
-          role="img"
-          aria-label="Minimal animated business emblem showing an orbit ring, rising bars, and checklist"
-        >
-          {/* Rotating dashed orbit */}
-          <circle
-            cx="150"
-            cy="130"
-            r="96"
-            stroke="#1f5d50"
-            strokeOpacity="0.25"
-            strokeWidth="1.8"
-            strokeDasharray="6 8"
-            className="animate-spin-slow"
-          />
+      <div className="relative z-10 overflow-hidden rounded-2xl border-[1.5px] border-[#17231f] bg-[#faf8f3] p-5">
+        {/* Card header */}
+        <div className="flex items-center justify-between border-b border-[#dde2da] pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1f5d50] text-[15px] font-extrabold tracking-[-0.02em] text-[#faf8f3]">
+              NS
+            </div>
+            <div>
+              <p className="text-[14.5px] font-extrabold leading-tight text-[#17231f]">
+                Nikisha Shahu Shrestha
+              </p>
+              <p className="mt-0.5 text-[12px] font-medium text-[#5b6a64]">
+                BBM · Finance & Accounting
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#eef1ea] px-2.5 py-1 text-[10.5px] font-bold text-[#1f5d50]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+            Open
+          </span>
+        </div>
 
-          {/* Center cream badge */}
-          <rect
-            x="84"
-            y="64"
-            width="132"
-            height="132"
-            rx="32"
-            fill="#faf8f3"
-            stroke="#17231f"
-            strokeWidth="2"
-          />
+        {/* Relevant focus rows */}
+        <div className="mt-4 space-y-2.5">
+          {focusRows.map((row) => {
+            const Icon = row.icon;
+            return (
+              <div
+                key={row.label}
+                className="flex items-center justify-between rounded-xl border border-[#dde2da] bg-[#eef1ea]/45 px-3.5 py-2.5 transition-colors duration-200 hover:border-[#1f5d50]/50 hover:bg-[#eef1ea]"
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${row.color}`}
+                  >
+                    <Icon size={15} strokeWidth={2} />
+                  </span>
+                  <div>
+                    <p className="text-[13px] font-bold text-[#17231f]">
+                      {row.label}
+                    </p>
+                    <p className="text-[11.5px] text-[#5b6a64]">{row.meta}</p>
+                  </div>
+                </div>
+                <CheckCircle2 size={15} className="shrink-0 text-[#1f5d50]/70" />
+              </div>
+            );
+          })}
+        </div>
 
-          {/* Three interactive-looking bars */}
-          <rect x="112" y="140" width="18" height="30" rx="6" fill="#dde2da" className="animate-bar-1" />
-          <rect x="141" y="118" width="18" height="52" rx="6" fill="#1f5d50" className="animate-bar-2" />
-          <rect x="170" y="98" width="18" height="72" rx="6" fill="#c4583a" className="animate-bar-3" />
-
-          {/* Floating pill tag */}
-          <g className="animate-float-subtle">
-            <rect
-              x="36"
-              y="40"
-              width="92"
-              height="32"
-              rx="16"
-              fill="#1f5d50"
-              stroke="#17231f"
-              strokeWidth="1.8"
-            />
-            <circle cx="54" cy="56" r="4" fill="#c4583a" />
-            <rect x="66" y="52" width="46" height="8" rx="4" fill="#faf8f3" />
-          </g>
-
-          {/* Floating check tag */}
-          <g className="animate-float-delayed">
-            <rect
-              x="176"
-              y="188"
-              width="90"
-              height="32"
-              rx="16"
-              fill="#c4583a"
-              stroke="#17231f"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M194 204L199 209L209 199"
-              stroke="#faf8f3"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <rect x="216" y="200" width="36" height="8" rx="4" fill="#faf8f3" fillOpacity="0.9" />
-          </g>
-        </svg>
+        {/* Clean mini footer bar */}
+        <div className="mt-4 flex items-center justify-between border-t border-dashed border-[#dde2da] pt-3 text-[11.5px] font-semibold text-[#5b6a64]">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin size={12.5} className="text-[#c4583a]" />
+            Kathmandu, Nepal
+          </span>
+          <span>Tribhuvan University</span>
+        </div>
       </div>
     </div>
   );
@@ -536,49 +519,8 @@ export default function App() {
           50% { transform: translateY(-6px); }
         }
 
-        @keyframes floatSubtle {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-4px); }
-        }
-
-        @keyframes barBreathe {
-          0%, 100% { transform: scaleY(1); }
-          50% { transform: scaleY(0.84); }
-        }
-
-        @keyframes spinSlow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
         .animate-float-slow {
           animation: floatSlow 5.5s ease-in-out infinite;
-        }
-        .animate-float-delayed {
-          animation: floatSlow 6s ease-in-out 1.2s infinite;
-        }
-        .animate-float-subtle {
-          animation: floatSubtle 6.5s ease-in-out infinite;
-        }
-        .animate-spin-slow {
-          transform-box: fill-box;
-          transform-origin: center;
-          animation: spinSlow 28s linear infinite;
-        }
-        .animate-bar-1 {
-          transform-box: fill-box;
-          transform-origin: bottom;
-          animation: barBreathe 4s ease-in-out infinite;
-        }
-        .animate-bar-2 {
-          transform-box: fill-box;
-          transform-origin: bottom;
-          animation: barBreathe 4.6s ease-in-out 0.5s infinite;
-        }
-        .animate-bar-3 {
-          transform-box: fill-box;
-          transform-origin: bottom;
-          animation: barBreathe 5.2s ease-in-out 1s infinite;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -747,13 +689,13 @@ export default function App() {
                 heroLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`}
             >
-              <HeroEmblemCard />
+              <ProfileSnapshotCard />
             </div>
           </div>
         </section>
 
         {/* ====================================================================
-            3. ABOUT SECTION + Interactive Focus Selector
+            3. ABOUT SECTION
         ==================================================================== */}
         <section
           id="about"
@@ -807,7 +749,6 @@ export default function App() {
                   </p>
                 </div>
 
-                {/* Interactive Lens Switcher */}
                 <div className="mt-5 flex flex-wrap items-center gap-2">
                   <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#5b6a64]">
                     Highlight:
@@ -1057,111 +998,84 @@ export default function App() {
         </section>
 
         {/* ====================================================================
-            6. CONTACT SECTION — 3-column balanced layout (no empty sides)
+            6. CONTACT SECTION — Simple, clean & useful (Email, WhatsApp, LinkedIn)
         ==================================================================== */}
         <section
           id="contact"
-          className="relative overflow-hidden bg-[#1f5d50] py-10 text-[#faf8f3] md:py-14"
+          className="bg-[#1f5d50] py-10 text-[#faf8f3] md:py-14"
         >
-          <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <Reveal>
-              <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-                {/* Left side card: Copy email + response note */}
-                <div className="flex flex-col justify-between rounded-2xl border border-[#faf8f3]/15 bg-[#14201c]/35 p-5 text-left lg:col-span-3">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#faf8f3]/70">
-                      <Clock size={13} />
-                      Direct Inbox
-                    </span>
-                    <p className="mt-2 text-[14px] leading-[1.55] text-[#faf8f3]/85">
-                      Best for internships, HR/admin roles, and collaboration notes.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#faf8f3]/25 bg-[#faf8f3]/10 px-3.5 py-1.5 text-[12px] font-bold text-[#faf8f3] transition-colors hover:bg-[#faf8f3]/20"
-                  >
-                    {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
-                    {copiedEmail ? 'Copied email' : 'Copy email'}
-                  </button>
-                </div>
+          <div className="mx-auto max-w-5xl px-5 md:px-8">
+            <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#faf8f3]/70">
+                  Contact
+                </p>
+                <h2
+                  className="mt-1 font-extrabold tracking-[-0.02em] text-[#faf8f3]"
+                  style={{ fontSize: 'clamp(1.7rem, 3vw, 2.25rem)' }}
+                >
+                  Let’s connect.
+                </h2>
+                <p className="mt-2 max-w-[44ch] text-[14.5px] leading-[1.6] text-[#faf8f3]/80">
+                  Feel free to reach out for HR, operations, data, or content
+                  opportunities in Kathmandu or remote.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="mt-3.5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#faf8f3]/85 underline decoration-[#faf8f3]/35 underline-offset-4 transition-colors hover:text-[#faf8f3] hover:decoration-[#faf8f3]"
+                >
+                  {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+                  {copiedEmail ? 'Email copied to clipboard' : EMAIL_ADDRESS}
+                </button>
+              </div>
 
-                {/* Center: Headline + Email & WhatsApp cards */}
-                <div className="flex flex-col items-center justify-center text-center lg:col-span-6">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#faf8f3]/75">
-                    Get in touch
-                  </p>
-                  <h2
-                    className="mt-1 font-extrabold tracking-[-0.02em] text-[#faf8f3]"
-                    style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)' }}
-                  >
-                    Let’s work together.
-                  </h2>
-                  <p className="mx-auto mt-2 max-w-[44ch] text-[14.5px] leading-[1.58] text-[#faf8f3]/80">
-                    Reach out via Email or WhatsApp for opportunities where
-                    organisation and care make a difference.
-                  </p>
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[240px]">
+                <a
+                  href={`mailto:${EMAIL_ADDRESS}`}
+                  className="group flex items-center justify-between gap-4 rounded-xl bg-[#faf8f3] px-5 py-3 text-[#17231f] transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <span className="inline-flex items-center gap-3 text-[14px] font-bold">
+                    <Mail size={18} className="text-[#1f5d50]" />
+                    Email
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-[#c4583a] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
 
-                  <div className="mt-5 flex w-full flex-col items-center justify-center gap-3.5 sm:flex-row">
-                    <a
-                      href={`mailto:${EMAIL_ADDRESS}`}
-                      className="group flex w-full max-w-[270px] items-center justify-between rounded-2xl border-[1.5px] border-[#faf8f3]/25 bg-[#faf8f3] px-5 py-3.5 text-left text-[#17231f] shadow-[4px_4px_0px_#c4583a] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#c4583a]"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1f5d50] text-[#faf8f3]">
-                          <Mail size={19} strokeWidth={2} />
-                        </span>
-                        <div>
-                          <span className="block text-[14.5px] font-extrabold">
-                            Email Me
-                          </span>
-                          <span className="block text-[12px] font-medium text-[#5b6a64]">
-                            {EMAIL_ADDRESS}
-                          </span>
-                        </div>
-                      </div>
-                      <ArrowUpRight size={17} className="shrink-0 text-[#c4583a]" />
-                    </a>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 rounded-xl bg-[#faf8f3] px-5 py-3 text-[#17231f] transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <span className="inline-flex items-center gap-3 text-[14px] font-bold">
+                    <MessageCircle size={18} className="text-[#25D366]" />
+                    WhatsApp
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-[#1f5d50] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
 
-                    <a
-                      href={WHATSAPP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex w-full max-w-[270px] items-center justify-between rounded-2xl border-[1.5px] border-[#faf8f3]/25 bg-[#faf8f3] px-5 py-3.5 text-left text-[#17231f] shadow-[4px_4px_0px_#14201c] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#14201c]"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white">
-                          <MessageCircle size={19} strokeWidth={2} />
-                        </span>
-                        <div>
-                          <span className="block text-[14.5px] font-extrabold">
-                            WhatsApp
-                          </span>
-                          <span className="block text-[12px] font-medium text-[#5b6a64]">
-                            Send a quick message
-                          </span>
-                        </div>
-                      </div>
-                      <ArrowUpRight size={17} className="shrink-0 text-[#1f5d50]" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right side card: Location graphic & status */}
-                <div className="flex flex-col justify-between rounded-2xl border border-[#faf8f3]/15 bg-[#14201c]/35 p-5 text-left lg:col-span-3">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#faf8f3]">
-                      <MapPin size={14} className="text-[#c4583a]" />
-                      Kathmandu, Nepal
-                    </span>
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#25D366]" />
-                  </div>
-                  <DoodleWave className="my-3 h-4 w-full opacity-50" color="#faf8f3" />
-                  <p className="text-[12.5px] leading-[1.5] text-[#faf8f3]/75">
-                    Available for remote & on-site roles in the Kathmandu Valley.
-                  </p>
-                </div>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 rounded-xl bg-[#faf8f3] px-5 py-3 text-[#17231f] transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <span className="inline-flex items-center gap-3 text-[14px] font-bold">
+                    <Linkedin size={18} className="text-[#0A66C2]" />
+                    LinkedIn
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-[#1f5d50] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
               </div>
             </Reveal>
           </div>
@@ -1233,16 +1147,15 @@ export default function App() {
                   <MessageCircle size={14} />
                   WhatsApp
                 </a>
-                {LINKEDIN_URL && (
-                  <a
-                    href={LINKEDIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#faf8f3]/20 bg-[#faf8f3]/5 px-4 py-2 text-[13px] font-semibold text-[#faf8f3] transition-all hover:border-[#faf8f3] hover:bg-[#faf8f3]/15"
-                  >
-                    LinkedIn
-                  </a>
-                )}
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#faf8f3]/20 bg-[#faf8f3]/5 px-4 py-2 text-[13px] font-semibold text-[#faf8f3] transition-all hover:border-[#0A66C2] hover:bg-[#0A66C2]"
+                >
+                  <Linkedin size={14} />
+                  LinkedIn
+                </a>
               </div>
 
               <button
@@ -1258,7 +1171,7 @@ export default function App() {
 
           <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-dashed border-[#faf8f3]/15 pt-4 text-[12.5px] text-[#faf8f3]/55 sm:flex-row">
             <p>© 2026 Nikisha Shahu Shrestha. All rights reserved.</p>
-            <p>Built with care Kathmandu, Nepal</p>
+            <p>Built with care in Kathmandu, Nepal</p>
           </div>
         </div>
       </footer>
