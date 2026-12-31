@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nikisha Shahu Shrestha — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+          "lucide-react": "https://esm.sh/lucide-react@0.460.0?deps=react@18.3.1"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#faf8f3]">
+    <div id="root"></div>
+
+    <script type="module">
+      import React, { useState, useEffect, useRef } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import * as LucideIcons from 'lucide-react';
+
+      const JSX_FILE = './portfolio.jsx'; // Change if your file has a different name
+
+      const res = await fetch(JSX_FILE);
+      if (!res.ok) {
+        throw new Error(`Could not load ${JSX_FILE} (HTTP ${res.status})`);
+      }
+
+      let code = await res.text();
+      code = code
+        .replace(/^\s*import\s+React[^;]*;\s*\n?/m, '')
+        .replace(/^\s*import\s+\{[^}]*\}\s+from\s+['"]lucide-react['"];?\s*\n?/m, '')
+        .replace(/export default function App\b/, 'function App');
+
+      const compiled = Babel.transform(code, {
+        presets: [['react', { runtime: 'classic' }]],
+        filename: JSX_FILE,
+      }).code;
+
+      const iconNames = Object.keys(LucideIcons);
+      const iconValues = iconNames.map((k) => LucideIcons[k]);
+
+      const runner = new Function(
+        'React',
+        'useState',
+        'useEffect',
+        'useRef',
+        ...iconNames,
+        `${compiled}\nreturn App;`
+      );
+
+      const App = runner(
+        React,
+        useState,
+        useEffect,
+        useRef,
+        ...iconValues
+      );
+      createRoot(document.getElementById('root')).render(React.createElement(App));
+    </script>
+  </body>
+</html>
